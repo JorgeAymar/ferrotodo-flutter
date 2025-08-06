@@ -1,6 +1,9 @@
 
 import 'package:flutter/material.dart';
 
+/// A StatelessWidget that displays information about the company.
+///
+/// This screen provides a brief overview of Ferrotodo's mission and values.
 class CompanyScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
@@ -8,6 +11,7 @@ class CompanyScreen extends StatelessWidget {
       appBar: AppBar(
         title: Text('Nuestra Empresa'),
       ),
+      /// Centered content area displaying the company's description.
       body: Center(
         child: Padding(
           padding: const EdgeInsets.all(16.0),

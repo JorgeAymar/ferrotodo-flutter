@@ -1,11 +1,15 @@
-
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:ferrotodo_flutter/src/providers/cart_provider.dart';
 
+/// A StatelessWidget that represents the shopping cart screen.
+///
+/// Displays a list of items currently in the cart, their quantities, and the total amount.
+/// Allows users to remove items and proceed to checkout.
 class CartScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    /// Access the CartProvider to get the current state of the shopping cart.
     final cart = Provider.of<CartProvider>(context);
 
     return Scaffold(
@@ -14,7 +18,9 @@ class CartScreen extends StatelessWidget {
       ),
       body: Column(
         children: [
+          /// Expanded widget to allow the ListView to take available vertical space.
           Expanded(
+            /// Displays the list of items in the cart.
             child: ListView.builder(
               itemCount: cart.items.length,
               itemBuilder: (context, index) {
@@ -25,8 +31,10 @@ class CartScreen extends StatelessWidget {
                     padding: const EdgeInsets.all(8.0),
                     child: Row(
                       children: [
+                        /// Product image.
                         Image.network(cartItem.product.imageUrl, width: 50, height: 50, fit: BoxFit.cover),
                         SizedBox(width: 10),
+                        /// Product details (name, quantity, price).
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -37,6 +45,7 @@ class CartScreen extends StatelessWidget {
                             ],
                           ),
                         ),
+                        /// Button to remove item from cart.
                         IconButton(
                           icon: Icon(Icons.delete),
                           onPressed: () {
@@ -50,18 +59,26 @@ class CartScreen extends StatelessWidget {
               },
             ),
           ),
+          /// Divider to separate cart items from total and checkout button.
           Divider(),
+          /// Section displaying total amount and checkout button.
           Padding(
             padding: const EdgeInsets.all(16.0),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Expanded(
-                  child: Text(
-                    'Total: \${cart.totalAmount.toStringAsFixed(2)}',
-                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-                  ),
+                /// Displays the total amount of the cart.
+                Consumer<CartProvider>(
+                  builder: (context, cart, child) {
+                    return Expanded(
+                      child: Text(
+                        'Total: \${cart.totalAmount.toStringAsFixed(2)}',
+                        style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                      ),
+                    );
+                  },
                 ),
+                /// Button to proceed to payment.
                 ElevatedButton(
                   onPressed: () {
                     // Lógica para proceder al pago

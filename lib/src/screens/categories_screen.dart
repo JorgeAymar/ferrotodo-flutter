@@ -4,7 +4,11 @@ import 'package:ferrotodo_flutter/src/services/api_service.dart';
 import 'package:ferrotodo_flutter/src/screens/product_list_screen.dart';
 import 'package:flutter/material.dart';
 
+/// A StatelessWidget that displays a grid of product categories.
+///
+/// Users can tap on a category to view a list of products within that category.
 class CategoriesScreen extends StatelessWidget {
+  /// List of product categories, fetched from [ApiService].
   final List<Category> categories = ApiService.getCategories();
 
   @override
@@ -13,6 +17,8 @@ class CategoriesScreen extends StatelessWidget {
       appBar: AppBar(
         title: Text('Categorías de Productos'),
       ),
+      /// Grid view to display categories.
+      /// Each category is represented by a [Card] that can be tapped.
       body: GridView.builder(
         shrinkWrap: true,
         physics: NeverScrollableScrollPhysics(),
@@ -26,6 +32,8 @@ class CategoriesScreen extends StatelessWidget {
         ),
         itemBuilder: (context, index) {
           return GestureDetector(
+            /// Navigates to [ProductListScreen] when a category card is tapped,
+            /// passing the selected category.
             onTap: () {
               Navigator.push(
                 context,
@@ -39,6 +47,7 @@ class CategoriesScreen extends StatelessWidget {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
+                  /// Displays the category name.
                   Text(
                     categories[index].name,
                     textAlign: TextAlign.center,

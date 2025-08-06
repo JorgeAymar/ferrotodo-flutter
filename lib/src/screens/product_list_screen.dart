@@ -1,23 +1,31 @@
-
 import 'package:ferrotodo_flutter/src/models/category.dart';
 import 'package:ferrotodo_flutter/src/screens/product_detail_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:ferrotodo_flutter/src/providers/cart_provider.dart';
 
+/// A StatelessWidget that displays a list of products for a given category.
+///
+/// Products are displayed in a grid layout, and users can view product details
+/// or add products to the shopping cart.
 class ProductListScreen extends StatelessWidget {
+  /// The category whose products are to be displayed.
   final Category category;
 
+  /// Creates a [ProductListScreen] with the given [category].
   ProductListScreen({required this.category});
 
   @override
   Widget build(BuildContext context) {
+    /// Access the [CartProvider] to manage the shopping cart.
     final cart = Provider.of<CartProvider>(context, listen: false);
 
     return Scaffold(
       appBar: AppBar(
         title: Text(category.name),
       ),
+      /// Grid view to display products within the selected category.
+      /// Each product is represented by a [Card].
       body: GridView.builder(
         padding: const EdgeInsets.all(10.0),
         itemCount: category.products.length,
@@ -34,6 +42,7 @@ class ProductListScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                /// Product image, wrapped in a [GestureDetector] to navigate to product details.
                 Expanded(
                   child: GestureDetector(
                     onTap: () {
@@ -52,6 +61,7 @@ class ProductListScreen extends StatelessWidget {
                     ),
                   ),
                 ),
+                /// Product name.
                 Padding(
                   padding: const EdgeInsets.all(8.0),
                   child: Text(
@@ -61,6 +71,7 @@ class ProductListScreen extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
+                /// Product price and old price (if applicable).
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 4.0),
                   child: Row(
@@ -72,6 +83,7 @@ class ProductListScreen extends StatelessWidget {
                           color: (product.isOffer ?? false) ? Colors.red : Colors.black,
                         ),
                       ),
+                      /// Displays old price with a strikethrough if the product is on offer.
                       if (product.isOffer ?? false)
                         SizedBox(width: 8),
                       if (product.isOffer ?? false)
@@ -85,6 +97,7 @@ class ProductListScreen extends StatelessWidget {
                     ],
                   ),
                 ),
+                /// Button to add the product to the cart.
                 Align(
                   alignment: Alignment.bottomRight,
                   child: IconButton(

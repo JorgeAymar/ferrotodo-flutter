@@ -6,7 +6,14 @@ import 'package:ferrotodo_flutter/src/models/news.dart';
 
 import 'package:ferrotodo_flutter/src/models/customer.dart';
 
+/// A service class that simulates API calls to fetch various data for the Ferrotodo application.
+///
+/// This class provides static methods to retrieve customer data, most sold products,
+/// news articles, products on offer, and product categories.
 class ApiService {
+  /// Retrieves simulated customer data.
+  ///
+  /// Returns a [Customer] object with predefined details.
   static Customer getCustomerData() {
     return Customer(
       name: 'Juan Perez',
@@ -16,6 +23,9 @@ class ApiService {
     );
   }
 
+  /// Retrieves a list of simulated most sold products.
+  ///
+  /// Returns a [List<Product>] containing various product entries.
   static List<Product> getMostSoldProducts() {
     return [
       Product(name: 'Taladro Rotomartillo 1/2', price: '\$1700', oldPrice: '\$1800', imageUrl: 'https://picsum.photos/150', isOffer: true),
@@ -41,6 +51,9 @@ class ApiService {
     ];
   }
 
+  /// Retrieves a list of simulated news articles.
+  ///
+  /// Returns a [List<News>] containing various news entries.
   static List<News> getNews() {
     return [
       News(
@@ -61,9 +74,54 @@ class ApiService {
         imageUrl: 'https://picsum.photos/150',
         date: DateTime(2025, 7, 20),
       ),
+      News(
+        title: 'Innovación en Materiales de Construcción',
+        description: 'Explora nuestros nuevos materiales de construcción sostenibles y de alta resistencia. ¡Construye el futuro con nosotros!',
+        imageUrl: 'https://picsum.photos/150',
+        date: DateTime(2025, 7, 15),
+      ),
+      News(
+        title: 'Ofertas Exclusivas para Clientes Registrados',
+        description: 'Regístrate hoy y accede a descuentos especiales en una amplia gama de productos. ¡No te lo pierdas!',
+        imageUrl: 'https://picsum.photos/150',
+        date: DateTime(2025, 7, 10),
+      ),
+      News(
+        title: 'Guía Completa de Herramientas Manuales',
+        description: 'Descubre las herramientas manuales esenciales para cada trabajo y cómo elegir las mejores para tus necesidades.',
+        imageUrl: 'https://picsum.photos/150',
+        date: DateTime(2025, 7, 5),
+      ),
+      News(
+        title: 'Seguridad en el Trabajo: Equipos de Protección Personal',
+        description: 'Conoce la importancia de los EPP y nuestra selección de equipos de seguridad para protegerte en cada tarea.',
+        imageUrl: 'https://picsum.photos/150',
+        date: DateTime(2025, 7, 1),
+      ),
+      News(
+        title: 'Tendencias en Diseño de Interiores con Materiales Ferreteros',
+        description: 'Inspírate con ideas creativas para incorporar elementos de ferretería en la decoración de tu hogar u oficina.',
+        imageUrl: 'https://picsum.photos/150',
+        date: DateTime(2025, 6, 28),
+      ),
+      News(
+        title: 'Mantenimiento de Herramientas Eléctricas: Consejos Clave',
+        description: 'Aprende a prolongar la vida útil de tus herramientas eléctricas con nuestros consejos de mantenimiento y cuidado.',
+        imageUrl: 'https://picsum.photos/150',
+        date: DateTime(2025, 6, 20),
+      ),
+      News(
+        title: 'Proyectos DIY con Ferrotodo: Construye tu Propio Estante',
+        description: 'Sigue nuestra guía paso a paso para construir un estante resistente y funcional con materiales de Ferrotodo.',
+        imageUrl: 'https://picsum.photos/150',
+        date: DateTime(2025, 6, 15),
+      ),
     ];
   }
 
+  /// Retrieves a list of simulated products that are currently on offer.
+  ///
+  /// Filters products from all categories to find those marked as [isOffer].
   static List<Product> getOfferProducts() {
     List<Product> allProducts = [];
     for (var category in getCategories()) {
@@ -72,6 +130,9 @@ class ApiService {
     return allProducts.where((product) => product.isOffer).toList();
   }
 
+  /// Retrieves a list of simulated product categories.
+  ///
+  /// Returns a [List<Category>] containing various categories with their associated products.
   static List<Category> getCategories() {
     return [
       Category(
